@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>เก็บคะแนนเมืองตน์</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Noto Sans Thai", sans-serif;
+      background: #f3f4f6;
+      color: #111827;
+      padding: 24px;
+    }
+    .board {
+      max-width: 960px;
+      margin: 0 auto;
+      background: #ffffff;
+      border: 2px solid #1f2937;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+    }
+    .header {
+      padding: 20px 24px;
+      border-bottom: 2px solid #1f2937;
+      text-align: center;
+      background: #f9fafb;
+    }
+    .header h1 {
+      margin: 0;
+      font-size: 1.6rem;
+    }
+    .header .sub {
+      margin-top: 6px;
+      color: #4b5563;
+      font-size: 1rem;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 160px 1fr 160px;
+      min-height: 460px;
+    }
+    .col-left {
+      border-right: 2px solid #1f2937;
+      display: flex;
+      flex-direction: column;
+    }
+    .left-top {
+      padding: 16px;
+      border-bottom: 2px solid #1f2937;
+      text-align: center;
+      font-weight: 700;
+    }
+    .left-bottom {
+      flex: 1;
+      padding: 16px;
+    }
+    .col-center {
+      padding: 20px;
+      border-right: 2px solid #1f2937;
+    }
+    .col-right {
+      padding: 16px;
+      text-align: center;
+      font-weight: 700;
+    }
+    .col-title {
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: #374151;
+    }
+    [contenteditable="true"] {
+      outline: none;
+    }
+    [contenteditable="true"]:focus {
+      background: #fef9c3;
+      border-radius: 6px;
+    }
+    @media (max-width: 720px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+      .col-left, .col-center {
+        border-right: none;
+        border-bottom: 2px solid #1f2937;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="board">
+    <div class="header">
+      <h1 contenteditable="true">เก็บคะแนนเมืองตน์</h1>
+      <div class="sub" contenteditable="true">30 – 2/12</div>
+    </div>
+    <div class="grid">
+      <div class="col-left">
+        <div class="left-top" contenteditable="true">✓ ซ้าย</div>
+        <div class="left-bottom" contenteditable="true"></div>
+      </div>
+      <div class="col-center">
+        <div class="col-title">เนื้อหา</div>
+        <div contenteditable="true" style="min-height: 360px;">พิมพ์เนื้อหาหรือคะแนนที่นี่...</div>
+      </div>
+      <div class="col-right">
+        <div contenteditable="true">ขวา</div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
