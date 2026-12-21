@@ -14,21 +14,18 @@
       width: 100%;
       height: 100%;
       background: #f3efe2;
-      color: #4f4a41;
+      color: #4a453c;
       font-family: "Leelawadee UI", "Tahoma", "TH Sarabun New", sans-serif;
     }
     .page {
-      display: flex;
-      flex-direction: column;
-      min-height: 100vh;
       width: 100%;
+      min-height: 100vh;
       background: #f3efe2;
     }
     .header {
       text-align: center;
-      padding: 8px 12px 10px;
+      padding: 12px 12px 14px;
       border-bottom: 1px solid #9e9788;
-      background: #f3efe2;
     }
     .header h1 {
       margin: 0 0 2px;
@@ -40,7 +37,7 @@
     .name-input {
       display: block;
       margin: 0 auto;
-      width: 220px;
+      width: 240px;
       max-width: 90%;
       padding: 0 4px;
       font-size: 15px;
@@ -58,10 +55,10 @@
     }
     .grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: 1fr 1.4fr 1fr;
       width: 100%;
-      flex: 1;
-      min-height: 480px;
+      height: calc(100vh - 190px);
+      min-height: 380px;
       border-bottom: 1px solid #9e9788;
     }
     .col {
@@ -84,46 +81,4 @@
       content: attr(data-placeholder);
       position: absolute;
       left: 50%;
-      top: 52%;
-      transform: translate(-50%, -50%);
-      color: #5a5449;
-      pointer-events: none;
-      white-space: nowrap;
-    }
-  </style>
-</head>
-<body>
-  <div class="page">
-    <div class="header">
-      <h1>เก็บคะแนนเบื้องต้น</h1>
-      <input
-        type="text"
-        id="studentName"
-        class="name-input"
-        placeholder="ชื่อ-นามสกุล"
-        aria-label="ชื่อ-นามสกุล"
-      >
-    </div>
-
-    <div class="grid">
-      <div id="colLeft" class="col" contenteditable="true" data-placeholder="ซ้าย"></div>
-      <div id="colCenter" class="col" contenteditable="true" data-placeholder="เนื้อหา"></div>
-      <div id="colRight" class="col" contenteditable="true" data-placeholder="ขวา"></div>
-    </div>
-  </div>
-
-  <script>
-    const nameInput = document.getElementById('studentName');
-    const colLeft = document.getElementById('colLeft');
-    const colCenter = document.getElementById('colCenter');
-    const colRight = document.getElementById('colRight');
-
-    nameInput.value = localStorage.getItem('score_name_exact') || '';
-    colLeft.innerText = localStorage.getItem('score_left_exact') || '';
-    colCenter.innerText = localStorage.getItem('score_center_exact') || '';
-    colRight.innerText = localStorage.getItem('score_right_exact') || '';
-
-    nameInput.addEventListener('input', () => {
-      localStorage.setItem('score_name_exact', nameInput.value);
-    });
-    colLeft.addEvent
+      top: 50%;
