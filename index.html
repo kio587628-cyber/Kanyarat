@@ -39,7 +39,7 @@
     .name-input {
       display: block;
       margin: 0 auto;
-      width: 240px;
+      width: 280px;
       max-width: 90%;
       padding: 2px 6px;
       font-size: 15px;
@@ -114,46 +114,4 @@
         type="text"
         id="studentName"
         class="name-input"
-        placeholder="ชื่อ-นามสกุล"
-        aria-label="ชื่อ-นามสกุล"
-      >
-    </div>
-
-    <div class="grid">
-      <div class="left-stack">
-        <div id="colLeftTop" class="col left-top" contenteditable="true" data-placeholder="ซ้าย"></div>
-        <div id="colLeftBottom" class="col left-bottom" contenteditable="true" data-placeholder=""></div>
-      </div>
-      <div id="colCenter" class="col center" contenteditable="true" data-placeholder="เนื้อหา"></div>
-      <div id="colRight" class="col right" contenteditable="true" data-placeholder="ขวา"></div>
-    </div>
-  </div>
-
-  <script>
-    try {
-      const fields = [
-        { el: document.getElementById('studentName'), key: 'score_name_exact', isInput: true },
-        { el: document.getElementById('colLeftTop'), key: 'score_left_top_exact' },
-        { el: document.getElementById('colLeftBottom'), key: 'score_left_bottom_exact' },
-        { el: document.getElementById('colCenter'), key: 'score_center_exact' },
-        { el: document.getElementById('colRight'), key: 'score_right_exact' }
-      ];
-
-      fields.forEach(({ el, key, isInput }) => {
-        if (!el) return;
-        const saved = localStorage.getItem(key) || '';
-        if (isInput) {
-          el.value = saved;
-        } else {
-          el.innerText = saved;
-        }
-        el.addEventListener('input', () => {
-          localStorage.setItem(key, isInput ? el.value : el.innerText);
-        });
-      });
-    } catch (e) {
-      // หากเบราว์เซอร์บล็อก localStorage ให้ยังใช้งานพิมพ์ได้ตามปกติ
-    }
-  </script>
-</body>
-</html>
+        value="นางสาว กัญญารัตน์ อำนวยพงค์"
