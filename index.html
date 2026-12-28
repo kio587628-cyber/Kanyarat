@@ -61,10 +61,15 @@
       min-height: 380px;
       border-bottom: 1px solid #9e9788;
     }
+    .left-stack {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      border-right: 1px solid #9e9788;
+    }
     .col {
       position: relative;
       padding: 16px;
-      border-right: 1px solid #9e9788;
       font-size: 15px;
       line-height: 1.5;
       color: #4a453c;
@@ -74,11 +79,71 @@
       white-space: pre-wrap;
       word-break: break-word;
     }
-    .col:last-child {
-      border-right: none;
+    .col.left-top {
+      flex: 1;
+      border-bottom: 1px solid #9e9788;
+    }
+    .col.left-bottom {
+      flex: 1;
+    }
+    .col.center {
+      border-right: 1px solid #9e9788;
     }
     .col:empty::before {
       content: attr(data-placeholder);
       position: absolute;
       left: 50%;
       top: 50%;
+      transform: translate(-50%, -50%);
+      color: #4a453c;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="header">
+      <h1>เก็บคะแนนเบื้องต้น</h1>
+      <input
+        type="text"
+        id="studentName"
+        class="name-input"
+        placeholder="ชื่อ-นามสกุล"
+        aria-label="ชื่อ-นามสกุล"
+      >
+    </div>
+
+    <div class="grid">
+      <div class="left-stack">
+        <div id="colLeftTop" class="col left-top" contenteditable="true" data-placeholder="ซ้าย"></div>
+        <div id="colLeftBottom" class="col left-bottom" contenteditable="true" data-placeholder=""></div>
+      </div>
+      <div id="colCenter" class="col center" contenteditable="true" data-placeholder="เนื้อหา"></div>
+      <div id="colRight" class="col right" contenteditable="true" data-placeholder="ขวา"></div>
+    </div>
+  </div>
+
+  <script>
+    const fields = [
+      { el: document.getElementById('studentName'), key: 'score_name_exact', isInput: true },
+      { el: document.getElementById('colLeftTop'), key: 'score_left_top_exact' },
+      { el: document.getElementById('colLeftBottom'), key: 'score_left_bottom_exact' },
+      { el: document.getElementById('colCenter'), key: 'score_center_exact' },
+      { el: document.getElementById('colRight'), key: 'score_right_exact' }
+    ];
+
+    fields.forEach(({ el, key, isInput }) => {
+      const saved = localStorage.getItem(key) || '';
+      if (isInput) {
+        el.value = saved;
+      } else {
+        el.innerText = saved;
+      }
+      el.addEventListener('input', () => {
+        localStorage.setItem(key, isInput ? el.value : el.innerText);
+      });
+    });
+  </script>
+</body>
+</html>
